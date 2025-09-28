@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>익명 Q&A — 참여 화면</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+  <link rel="icon" href="favicon.ico" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>우리의 소리를 찾아서</h1>
+    <p class="subtitle">익명 Q&amp;A · 3초 자동 갱신</p>
+  </header>
+
+  <section class="qr-section card">
+    <div class="qr-left">
+      <h2>참여하기</h2>
+      <!-- 오프라인 QR 이미지 (qr.png가 있으면 표시) -->
+      <img id="qrImage" class="qrcode big" src="qr.png" alt="QR 코드" onerror="this.style.display='none';document.getElementById('qrFallback').hidden=false;">
+      <div id="qrFallback" class="qr-fallback" hidden>https://risingsoon8888.github.io/collectore/</div>
+      <button id="btnOpenLink" class="btn primary">현재 링크 열기</button>
+    </div>
+    <div class="qr-right">
+      <h3>질문을 남겨주세요</h3>
+      <form id="askForm">
+        <textarea id="askInput" placeholder="예) 이번 분기의 최우선 목표는 무엇인가요?" minlength="2" maxlength="500" required></textarea>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">보내기</button>
+        </div>
+      </form>
+      <p class="hint">※ 익명 보장. 욕설·비방은 관리자에 의해 삭제될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="posts card">
+    <div class="posts-header">
+      <h2>실시간 질문 목록</h2>
+      <div class="filters">
+        <label><input type="radio" name="sort" value="hot" checked /> 인기순</label>
+        <label><input type="radio" name="sort" value="new" /> 최신순</label>
+      </div>
+    </div>
+    <ul id="postList" class="post-list large-text"></ul>
+    <p id="emptyState" class="empty">아직 질문이 없습니다.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="admin.html" class="muted">관리자</a>
+  </footer>
+</body>
+</html>

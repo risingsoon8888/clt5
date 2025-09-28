@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>관리자 — 익명 Q&A</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+  <link rel="icon" href="favicon.ico" />
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const PASS = '654321';
+      const saved = sessionStorage.getItem('th_admin_ok');
+      if (saved === '1') return;
+      const input = prompt('관리자 비밀번호를 입력하세요:');
+      if (input === PASS) {
+        sessionStorage.setItem('th_admin_ok', '1');
+      } else {
+        alert('비밀번호가 올바르지 않습니다.');
+        location.href = './';
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>질문 관리</h1>
+    <p class="subtitle">상단 고정 · 삭제 · CSV 내보내기 · 3초 자동 갱신</p>
+  </header>
+
+  <section class="card">
+    <div class="admin-actions">
+      <button id="btnSortHot" class="btn secondary">인기순</button>
+      <button id="btnSortNew" class="btn secondary">최신순</button>
+      <button id="btnExport" class="btn">CSV 내보내기</button>
+      <span class="muted">모드: <code id="modeLabel"></code></span>
+    </div>
+    <ul id="adminList" class="post-list"></ul>
+    <p id="emptyState" class="empty">질문이 없습니다.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="./" class="muted">← 참여 화면으로</a>
+  </footer>
+</body>
+</html>

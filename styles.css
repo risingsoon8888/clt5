@@ -1,0 +1,47 @@
+/* 프로젝터에서도 가독성 좋은 심플 스타일 */
+:root {
+  --bg:#f7f7f9; --card:#ffffff; --text:#1e1e24; --muted:#6b7280;
+  --brand:#0f62fe; --brand-2:#0353e9; --border:#e5e7eb;
+  --danger:#ef4444; --pin:#f59e0b;
+}
+body { margin:0; padding:0; font-family:'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+.page-header { text-align:center; margin:24px; }
+h1 { font-size:48px; margin:0.2em 0; }
+.subtitle { font-size:20px; color:var(--muted); }
+.card { max-width:1200px; margin:20px auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.qr-section { display:grid; grid-template-columns:420px 1fr; gap:32px; align-items:center; }
+.qrcode.big { width:380px; height:380px; margin:auto; border:1px dashed var(--border); border-radius:8px; background:#fff; display:flex; align-items:center; justify-content:center; }
+.qr-fallback { font-size:28px; text-align:center; word-break:break-all; font-weight:700; }
+textarea { width:100%; min-height:160px; font-size:20px; padding:14px; border:1px solid var(--border); border-radius:10px; }
+.btn { font-size:18px; padding:12px 18px; border-radius:10px; cursor:pointer; border:1px solid var(--border); background:#fff; }
+.btn.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+.btn.primary:hover { background:var(--brand-2); }
+.btn.secondary:hover { background:#f3f4f6; }
+.hint { color:var(--muted); font-size:12px; margin-top:8px; }
+
+.posts-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.filters label { margin-right:10px; color:var(--muted); font-size:14px; }
+
+.post-list { list-style:none; margin:0; padding:0; }
+.post-list.large-text .body { font-size:22px; }
+.post { display:grid; grid-template-columns:80px 1fr auto; gap:20px; padding:16px; border-top:1px solid var(--border); }
+.post:first-child { border-top:none; }
+.post .vote { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.vote .count { font-size:22px; font-weight:700; }
+.vote button { width:100%; }
+.post .body { white-space:pre-wrap; line-height:1.5; }
+.post .meta { color:var(--muted); font-size:12px; margin-top:6px; }
+.badge { font-size:11px; border:1px solid var(--border); padding:2px 6px; border-radius:999px; color:var(--muted); }
+.badge.pin { border-color:var(--pin); color:#6a4a00; }
+
+.admin .post { grid-template-columns:1fr auto auto auto; align-items:center; }
+.admin .post .admin-actions { display:flex; gap:8px; }
+
+.empty { color:var(--muted); text-align:center; padding:24px; }
+.page-footer { text-align:center; margin:20px; font-size:14px; color:var(--muted); }
+a.muted { color:var(--muted); text-decoration:none; }
+a.muted:hover { text-decoration:underline; }
+
+@media (max-width:900px){
+  .qr-section{ grid-template-columns:1fr; }
+}
